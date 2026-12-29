@@ -10,6 +10,7 @@ rows:[
 cfgRange('sound','배경음','bgm',0,1),
 cfgRange('sound','효과음','sfx',0,1),
 cfgChoice('screen','글자 크기','ts',[[.9,'작게'],[1,'보통'],[1.2,'크게']]),
+DPFX.row,
 cfgChoice('screen','화면 흔들림','shk',[[0,'끔'],[.5,'약하게'],[1,'보통']]),
 cfgSwitch('screen','데미지 숫자','dmg'),
 cfgSwitch('screen','녹화 모드','rec','점수와 버튼 안내를 숨깁니다'),
