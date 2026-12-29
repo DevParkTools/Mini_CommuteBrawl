@@ -14,10 +14,10 @@ else{diff=(diff+1)%3;SND.sel()}
 function drawHUD(){
 if(scene==='clear'||scene==='over'||scene==='end')return;
 if(scene==='play'){
-const tl=tmr<1800;
-pn(W/2-34,2,68,17,tl&&(tick>>3)%2?'#ff5a5a':'#ffd23f','rgba(11,23,19,.9)');
-tx('⏰',W/2-30,5,'#fff',8);
-tx(String(Math.ceil(tmr/60)).padStart(2,'0'),W/2+30,4,tl?'#ff5a5a':'#fff',11,'right');
+const tl=tmr<1800,ty=W<340&&PL.length>1?41:0;
+pn(W/2-34,2+ty,68,17,tl&&(tick>>3)%2?'#ff5a5a':'#ffd23f','rgba(11,23,19,.9)');
+tx('⏰',W/2-30,5+ty,'#fff',8);
+tx(String(Math.ceil(tmr/60)).padStart(2,'0'),W/2+30,4+ty,tl?'#ff5a5a':'#fff',11,'right');
 R(W/2-60,H-7,120,5,'#000');R(W/2-59,H-6,118,3,'#222');R(W/2-59,H-6,118*cl(cam/STG.cam,0,1),3,'#ffd23f');
 for(const wv of STG.waves)R(W/2-60+120*wv.at/STG.cam-1,H-9,2,7,wv.boss?'#ff4a4a':'#fff');
 const mx=W/2-60+118*cl(cam/STG.cam,0,1);R(mx-1,H-8,3,7,'#fff');
@@ -51,7 +51,7 @@ let be=null;
 for(const e of EN)if(e.boss&&e.state!=='dead')be=e;
 if(!be&&lastE&&lastET>0&&lastE.state!=='dead'&&EN.indexOf(lastE)>=0)be=lastE;
 if(be){
-const w=be.boss?160:96,cx=W/2-w/2,y=be.boss?22:24;
+const w=be.boss?160:96,cx=W<340||PL.length>1?W/2-w/2:Math.max(W/2-w/2,158),y=W<340?PL.length>1?62:42:be.boss?22:24;
 if(be.lag===undefined||be.lag<be.hp)be.lag=be.hp;
 be.lag=Math.max(be.hp,be.lag-be.maxhp*.004);
 pn(cx-3,y-2,w+6,be.boss?19:16,be.boss?'#ff4a4a':'#e0a030','rgba(13,25,21,.88)');

@@ -181,8 +181,8 @@ if(goT&&!WS.locked&&!bossDead&&WS.idx<STG.waves.length&&scene==='play'){
 if((tick>>4)%2){const ax=W-40+((tick>>3)%2)*3;R(ax,86,16,10,'#ffe14a');R(ax+16,80,6,22,'#ffe14a');R(ax+22,84,4,14,'#ffe14a');R(ax+26,88,2,6,'#ffe14a');tx('GO!',W-36,100,'#ffe14a',12)}
 }
 g.restore();
-if(!VG){VG=g.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*1.0);VG.addColorStop(0,'rgba(0,0,0,0)');VG.addColorStop(1,'rgba(0,10,6,.38)')}
-g.fillStyle=VG;g.fillRect(0,0,W,H);
+if(!VG){VG=mkc(W,H);const v=VG.getContext('2d'),r=v.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*1.0);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(0,10,6,.38)');v.fillStyle=r;v.fillRect(0,0,W,H)}
+g.drawImage(VG,0,0,W,H);
 }
 function drawSelect(){
 const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a3e31');gr.addColorStop(1,'#0d1713');
@@ -257,16 +257,16 @@ else if(paused)drawOverlay();
 function layout(){
 const w=window.innerWidth,h=window.innerHeight;
 let cw,ch,x,y,nW=384;
-if(h>w){cw=w;ch=Math.floor(w*9/16);x=0;y=0}
+if(h>w){if(scene==='play')nW=300;cw=w;ch=Math.floor(w*H/nW);x=0;y=0}
 else{nW=Math.max(384,Math.min(480,Math.round(H*w/h)));const k=Math.min(w/nW,h/H);cw=Math.floor(nW*k);ch=Math.floor(H*k);x=Math.floor((w-cw)/2);y=Math.floor((h-ch)/2)}
-if(nW!==W){W=nW;VG=null;LV=null;if(BG)BG=buildBG(Math.max(0,Math.min(2,si)))}
-const dpr=Math.min(window.devicePixelRatio||1,3),cap=[5,6,3,2][CFG.q]||5;
-const ns=Math.max(2,Math.min(cap,cw*dpr/W)),nw=Math.round(W*ns),nh=Math.round(H*ns);
+if(nW!==W){W=nW;VG=null;LV=null;if(BG&&W>BG.w)BG=buildBG(Math.max(0,Math.min(2,si)))}
+const dpr=DPQuality.ratio,cap=6;
+const ns=Math.max(1,Math.min(cap,cw*dpr/W)),nw=Math.round(W*ns),nh=Math.round(H*ns);
 if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'}
 S=cv.width/W;
 TS=Math.max(1,Math.min(1.12,560/cw))*CFG.ts;
 cvw.style.width=cw+'px';cvw.style.height=ch+'px';cvw.style.left=x+'px';cvw.style.top=y+'px';
 const b=document.body.classList;
-b.toggle('padon',CFG.pad===1);b.toggle('padoff',CFG.pad===2);b.toggle('lefty',!!CFG.lefty);b.toggle('port',h>w);
+b.toggle('padon',CFG.pad===1);b.toggle('padoff',CFG.pad===2);b.toggle('lefty',!!CFG.lefty);b.toggle('port',h>w);b.toggle('land',h<=w);
 const pd=document.getElementById('pad');pd.style.setProperty('--ps',CFG.ps);pd.style.setProperty('--po',CFG.po);
 }

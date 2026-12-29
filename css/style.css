@@ -86,3 +86,13 @@ body.port #toast{top:calc(56.25vw + 14px)!important}
 #kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:19}
 
 @media (orientation:landscape){#ov.title .pn .vsb{grid-column:1/3}}
+body.touch .top{top:19%;right:1.5%}
+body.port .top{top:auto;bottom:-46px;right:8px;gap:8px}
+body.port .top button{width:52px;height:38px}
+body.port .b[data-k=rl]{right:6vmin!important;bottom:51vmin!important;width:17vmin!important;height:17vmin!important}
+body.port #stick{bottom:9vmin}
+body.port #btns{bottom:8vmin}
+body.land #stick{background:rgba(21,39,32,.22);border-color:rgba(0,0,0,.35)}
+body.land #knob,body.land #stick>*{opacity:.6}
+body.land .b{opacity:.82}
+body:not([data-sc=play]).land #pad{opacity:.35}

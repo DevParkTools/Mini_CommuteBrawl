@@ -8,7 +8,7 @@ function clearBuf(){for(const o of IN)for(const k of KS)o['b'+k]=0}
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function ri2(rn,a,b){return a+Math.floor(rn()*(b-a+1))}
 function disc(c,cx,cy,r,col){for(let y=-r;y<=r;y++){const w=Math.floor(Math.sqrt(r*r-y*y));bgR(c,cx-w,cy+y,w*2,1,col)}}
-function buildBG(n){const k=S,ss=Math.max(2,Math.min(4,Math.floor(8192/(STAGES[n].cam+W+4))));S=ss;let r;try{r=buildBG0(n)}finally{S=k}r.s=ss;return r}
+function buildBG(n){const k=S,ss=Math.max(2,Math.min(4,Math.floor(8192/(STAGES[n].cam+W+4))));S=ss;let r;try{r=buildBG0(n)}finally{S=k}r.s=ss;r.w=W;return r}
 function bim(c,n,x,y,w,h){c.drawImage(BI[n],x,y,w,h)}
 function buildBG0(n){
 const ST=STAGES[n],rn=rng(n*7919+101),pf=.35;
@@ -503,7 +503,7 @@ for(const p of PL)p.anim++;
 if(selT>120&&(took(IN[0],'a')||took(IN[1],'a'))){scene='title';SND.music('title');SND.ok()}
 }
 function step(){
-if(scene!==lastSc){lastSc=scene;document.body.dataset.sc=scene;if(scene==='title'&&!ovOpen){paused=false;openTitle()}}
+if(scene!==lastSc){lastSc=scene;layout();document.body.dataset.sc=scene;if(scene==='title'&&!ovOpen){paused=false;openTitle()}}
 pollInput();
 tick++;
 if(paused)return;

@@ -5,7 +5,7 @@ const a=t.dataset.a,v=t.dataset.v;SND.sel();
 if(a==='slots')ovGo('slots');
 else if(a==='versus')Match.open();
 else if(a==='rotate')DPRotate.toggle();
-else if(a==='go')ovGo(v);
+else if(a==='go')v==='settings'?DPSettings.open():ovGo(v);
 else if(a==='back')ovBack();
 else if(a==='slot'){const d=loadSlot(+v);ovGo(d?'slotmenu':'newgame',+v)}
 else if(a==='newg')ovGo('newgame',+v);
@@ -16,13 +16,6 @@ else if(a==='delok'){delSlot(+v);ovStack.pop();ovBack()}
 else if(a==='resume')doResume();
 else if(a==='quit')quitToTitle();
 else if(a==='shot'){render();cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='retire_road_'+Date.now()+'.png';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)})}
-else if(a==='fs'){const el=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen&&el.requestFullscreen())}catch(x){}}
-});
-OV.addEventListener('input',e=>{
-const t=e.target,k=t.dataset.c;if(!k)return;
-if(t.type==='range'){CFG[k]=+t.value/100;const sp=OV.querySelector('#v_'+k);if(sp)sp.textContent=t.value}
-else CFG[k]=t.dataset.f?parseFloat(t.value):+t.value;
-applyCfg();
 });
 window.addEventListener('keydown',e=>{
 if(!ovOpen)return;

@@ -134,7 +134,7 @@ m.result(mine===foe?null:mine>foe);
 const MP=Match.setup({
 game:'Mini_CommuteBrawl',title:'빈자리 쟁탈전',desc:'빈자리는 하나입니다. 90초 동안 오래 앉아 있던 쪽이 이깁니다. 상대를 쓰러뜨리면 20점을 받습니다.',
 rule:'custom',hudCustom:true,time:90,
-theme:{accent:'#ffb020',accentInk:'#14251e',bg:'#eafff3',ink:'#10291f',line:'#10291f',font:FONT},hudTop:44
+theme:{accent:'#ffb020',accentInk:'#14251e',bg:'#eafff3',ink:'#10291f',line:'#10291f',font:FONT},hudTop:Math.round(Math.min(innerWidth,innerHeight)*.72)+10,hudLand:'top:44px'
 },{
 prepare(m){
 seatScore=[0,0];wasDead=[false,false];finalSent=false;itemT=300;itemRand=DPMulti.makeRand(m.seed);botWait=0;
