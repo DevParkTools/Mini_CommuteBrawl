@@ -204,7 +204,7 @@ let lastSc='',ovOpen=false,ovName='',ovArg=null,ovStack=[];
 const OV=document.getElementById('ov');
 const sk=i=>'sb_slot'+i;
 const SCR={
-title(){return '<div class="pn"><button class="nav mb pr" data-a="slots">▶ 자리 잡으러 가기</button><button class="nav mb" data-a="go" data-v="settings">⚙ 설정</button><button class="nav mb" data-a="go" data-v="help">？ 조작법</button><div class="ft">HI '+String(hi).padStart(7,'0')+'</div></div>'},
+title(){return '<div class="pn"><button class="nav mb pr" data-a="slots">▶ 자리 잡으러 가기</button><button class="nav mb vsb" data-a="versus">⚔ 온라인 대전</button><button class="nav mb" data-a="go" data-v="settings">⚙ 설정</button><button class="nav mb" data-a="go" data-v="help">？ 조작법</button><div class="ft">HI '+String(hi).padStart(7,'0')+'</div></div>'},
 slots(){let h='<div class="pn"><h2>세이브 슬롯 선택</h2>';for(let i=0;i<3;i++){const d=loadSlot(i);h+='<button class="nav sl'+(d?'':' em')+'" data-a="slot" data-v="'+i+'"><b>SLOT '+(i+1)+'</b>'+(d?slotInfo(d):'<small>비어 있음 — 새 게임 시작</small>')+'</button>'}return h+'<button class="nav mb" data-a="back">← 뒤로</button></div>'},
 slotmenu(i){const d=loadSlot(i);let h='<div class="pn"><h2>SLOT '+(i+1)+'</h2><div class="sl em">'+slotInfo(d)+'</div><button class="nav mb pr" data-a="cont" data-v="'+i+'" data-s="'+d.si+'">▶ 이어하기 (STAGE '+(d.si+1)+')</button>';
 if(d.un>0){h+='<h3>스테이지 선택</h3><div class="stg">';for(let k=0;k<=Math.min(2,d.un);k++)h+='<button class="nav sm" data-a="cont" data-v="'+i+'" data-s="'+k+'">STAGE '+(k+1)+(d.rank&&d.rank[k]?' ['+d.rank[k]+']':'')+'</button>';h+='</div>'}

@@ -3,6 +3,7 @@ SND.init();SND.resume();
 const t=e.target.closest('[data-a]');if(!t)return;
 const a=t.dataset.a,v=t.dataset.v;SND.sel();
 if(a==='slots')ovGo('slots');
+else if(a==='versus')Match.open();
 else if(a==='go')ovGo(v);
 else if(a==='back')ovBack();
 else if(a==='slot'){const d=loadSlot(+v);ovGo(d?'slotmenu':'newgame',+v)}
